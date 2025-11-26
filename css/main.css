@@ -1,0 +1,413 @@
+
+:root {
+  --blue: #0046ff;
+  --blue-dark: #002b9a;
+  --bg: #f5f7fb;
+  --text: #222;
+  --muted: #666;
+  --radius: 10px;
+  --shadow-soft: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Layout */
+
+.container {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-alt {
+  background: #ffffff;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* Header / Nav */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.brand-text {
+  font-size: 1.05rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.nav a.active {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.nav-cta {
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 70, 255, 0.18);
+  background: rgba(0, 70, 255, 0.06);
+  color: var(--blue);
+}
+
+/* Mobile nav */
+
+.nav-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    position: absolute;
+    right: 1.25rem;
+    top: 64px;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    display: none;
+  }
+  .nav.open {
+    display: flex;
+  }
+  .nav-toggle {
+    display: block;
+  }
+}
+
+/* Hero */
+
+.hero {
+  padding: 4.5rem 0 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  margin-bottom: 1rem;
+}
+
+.lead {
+  font-size: 1.02rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: var(--blue-dark);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.7rem;
+}
+
+.hero-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-card h2 {
+  margin-top: 0;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn.primary {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 70, 255, 0.4);
+}
+
+.btn.primary:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.btn.on-dark {
+  background: #ffffff;
+  color: var(--blue-dark);
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+/* Grids / Cards */
+
+.pillars-grid,
+.charter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* CTA section */
+
+.cta {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  color: #ffffff;
+  padding: 3.25rem 0;
+}
+
+.cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Page hero */
+
+.page-hero {
+  padding: 3rem 0 2.5rem;
+  background: radial-gradient(circle at top left, #e1e9ff, transparent 60%);
+}
+
+/* Two column */
+
+.two-column {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Info panel */
+
+.info-panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* Lists */
+
+.checked-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.checked-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.checked-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--blue);
+}
+
+/* Contact form */
+
+.contact-form {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.6rem 1.7rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d4d4e1;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  margin-bottom: 0.9rem;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.8rem 0 0.8rem;
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+}
+
+.brand-footer .brand-mark {
+  background: #ffffff;
+  color: var(--blue-dark);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 0.6rem 0 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.footnote {
+  font-size: 0.86rem;
+  color: #9ca3af;
+  max-width: 320px;
+}
+
+/* Responsive tweaks */
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+  .two-column {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 3.2rem;
+  }
+  .cta-inner {
+    align-items: flex-start;
+  }
+  .footer-grid {
+    flex-direction: column;
+  }
+}
